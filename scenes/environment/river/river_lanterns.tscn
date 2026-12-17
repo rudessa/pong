@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/river_lanterns.gd" id="stream"]
+[ext_resource type="PackedScene" path="res://scenes/environment/river/river_lantern.tscn" id="lantern"]
+
+[sub_resource type="Curve2D" id="Curve2D_NearBank"]
+_data = {
+"points": PackedVector2Array(0, 0, 9, 5, 0, 0, -11, -7, 14, 10, 34, 25, -14, -16, 15, 13, 67, 69, -17, -10, 25, 8, 123, 99, -21, -4, 0, 0, 213, 116)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_Midstream"]
+_data = {
+"points": PackedVector2Array(0, 0, 11, 3, 0, 0, -14, -6, 14, 8, 45, 27, -12, -11, 16, 10, 85, 52, -16, -5, 18, 3, 133, 65, -13, -2, 0, 0, 177, 80)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_FarBank"]
+_data = {
+"points": PackedVector2Array(0, 0, 9, 2, 0, 0, -11, -7, 14, 7, 31, 16, -13, -2, 16, 2, 75, 28, -13, 1, 14, -1, 108, 26, -12, -3, 0, 0, 145, 35)
+}
+point_count = 5
+
+[node name="RiverLanterns" type="Node2D"]
+script = ExtResource("stream")
+lantern_scene = ExtResource("lantern")
+spawn_delay_range = Vector2(2.4, 4.1)
+initial_lanterns_per_current = 2
+
+[node name="Currents" type="Node2D" parent="."]
+
+[node name="NearBank" type="Path2D" parent="Currents"]
+position = Vector2(-97, -51)
+curve = SubResource("Curve2D_NearBank")
+
+[node name="Midstream" type="Path2D" parent="Currents"]
+position = Vector2(-62, -54)
+curve = SubResource("Curve2D_Midstream")
+
+[node name="FarBank" type="Path2D" parent="Currents"]
+position = Vector2(-31, -49)
+curve = SubResource("Curve2D_FarBank")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

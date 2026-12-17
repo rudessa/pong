@@ -1,0 +1,85 @@
+[gd_scene load_steps=9 format=3 uid="uid://74bbrldarqcg"]
+
+[ext_resource type="PackedScene" uid="uid://bm4ot44iaphnf" path="res://scenes/environment/evening_clouds.tscn" id="clouds"]
+[ext_resource type="PackedScene" uid="uid://cj0n5mpojp7q2" path="res://scenes/arena/court.tscn" id="court"]
+[ext_resource type="PackedScene" path="res://scenes/objects/paddle_far.tscn" id="far_paddle"]
+[ext_resource type="PackedScene" uid="uid://cu27eprjlu2q2" path="res://scenes/environment/sakura_garden.tscn" id="garden"]
+[ext_resource type="PackedScene" path="res://scenes/objects/paddle.tscn" id="paddle"]
+[ext_resource type="PackedScene" uid="uid://dy7be4y1pwy0l" path="res://scenes/environment/sakura_petals.tscn" id="petals"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puck.tscn" id="puck"]
+[ext_resource type="Script" path="res://scripts/game/arena_view.gd" id="view"]
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("view")
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(0.574163, 0.573858)
+
+[node name="Court" parent="Art" instance=ExtResource("court")]
+position = Vector2(836, 680)
+
+[node name="SakuraGarden" parent="Art" instance=ExtResource("garden")]
+
+[node name="Props" type="Node2D" parent="Art"]
+
+[node name="PlayerPaddle" parent="Art/Props" instance=ExtResource("paddle")]
+modulate = Color(1, 0.31, 0.32, 1)
+z_index = 1
+position = Vector2(836, 884)
+
+[node name="OpponentPaddle" parent="Art/Props" instance=ExtResource("far_paddle")]
+modulate = Color(0.83, 0.48, 1, 1)
+position = Vector2(836, 449)
+
+[node name="Puck" parent="Art/Props" instance=ExtResource("puck")]
+position = Vector2(899, 608)
+
+[node name="PetalLandingZones" type="Node2D" parent="Art"]
+
+[node name="LeftCourt" type="ReferenceRect" parent="Art/PetalLandingZones"]
+offset_left = 409.0
+offset_top = 639.0
+offset_right = 836.0
+offset_bottom = 816.0
+mouse_filter = 2
+border_color = Color(1, 0.74, 0.36, 1)
+
+[node name="RightCourt" type="ReferenceRect" parent="Art/PetalLandingZones"]
+offset_left = 840.0
+offset_top = 621.0
+offset_right = 1267.0
+offset_bottom = 798.0
+mouse_filter = 2
+border_color = Color(1, 0.74, 0.36, 1)
+
+[node name="LeftBank" type="ReferenceRect" parent="Art/PetalLandingZones"]
+offset_left = 14.0
+offset_top = 519.0
+offset_right = 274.0
+offset_bottom = 729.0
+mouse_filter = 2
+border_color = Color(0.58, 0.82, 0.52, 1)
+
+[node name="RightBank" type="ReferenceRect" parent="Art/PetalLandingZones"]
+offset_left = 1402.0
+offset_top = 501.0
+offset_right = 1662.0
+offset_bottom = 711.0
+mouse_filter = 2
+border_color = Color(0.58, 0.82, 0.52, 1)
+
+[node name="LeftPetals" parent="Art" node_paths=PackedStringArray("court_landing_zone", "bank_landing_zone") instance=ExtResource("petals")]
+position = Vector2(175, 118)
+court_landing_zone = NodePath("../PetalLandingZones/LeftCourt")
+bank_landing_zone = NodePath("../PetalLandingZones/LeftBank")
+
+[node name="RightPetals" parent="Art" node_paths=PackedStringArray("court_landing_zone", "bank_landing_zone") instance=ExtResource("petals")]
+position = Vector2(1500, 112)
+court_landing_zone = NodePath("../PetalLandingZones/RightCourt")
+bank_landing_zone = NodePath("../PetalLandingZones/RightBank")
+
+[node name="EveningClouds" parent="." instance=ExtResource("clouds")]
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(469, 273)
+zoom = Vector2(1.045, 1.045)

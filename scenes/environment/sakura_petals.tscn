@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dy7be4y1pwy0l"]
+
+[ext_resource type="Script" path="res://scripts/environment/sakura_petals.gd" id="emitter"]
+[ext_resource type="PackedScene" uid="uid://cq1e8ddjfffa8" path="res://scenes/environment/falling_sakura_leaf.tscn" id="leaf"]
+
+[node name="SakuraPetals" type="Marker2D"]
+script = ExtResource("emitter")
+leaf_scene = ExtResource("leaf")
+court_chance = 0.66
+initial_leaves = 4
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

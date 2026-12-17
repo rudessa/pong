@@ -1,0 +1,100 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/floating_river_lantern.gd" id="drift"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/river_lantern.png" id="lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/river_reflection.png" id="reflection"]
+
+[sub_resource type="Animation" id="Animation_shimmer"]
+resource_name = "shimmer"
+length = 3.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork/Paper:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.1, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.88), Color(1, 1, 1, 1), Color(1, 1, 1, 0.92), Color(1, 1, 1, 0.88)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork/Paper:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.65, 2.5, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.25, -0.7), Vector2(0.55, 0.1), Vector2(0.2, 0.72), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork/Paper:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.65, 2.5, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.075, 0.025, -0.055, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork/Reflection:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.3, 2.4, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.65), Color(1, 1, 1, 0.95), Color(1, 1, 1, 0.74), Color(1, 1, 1, 0.65)]
+}
+
+tracks/4/type = "value"
+tracks/4/path = NodePath("Artwork:position")
+tracks/4/interp = 2
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.65, 2.5, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2, 1), Vector2(0, 2), Vector2(2, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_shimmer"]
+_data = {
+&"shimmer": SubResource("Animation_shimmer")
+}
+
+[node name="RiverLantern" type="PathFollow2D"]
+rotates = false
+loop = false
+script = ExtResource("drift")
+speed_range = Vector2(8.5, 14.7)
+size_range = Vector2(1.25, 2.75)
+fade_fraction = 0.10
+shimmer_speed_range = Vector2(0.75, 1.3)
+
+[node name="Artwork" type="Node2D" parent="."]
+
+[node name="Reflection" type="Sprite2D" parent="Artwork"]
+position = Vector2(0, 10)
+scale = Vector2(1, 1)
+texture = ExtResource("reflection")
+modulate = Color(1, 1, 1, 0.65)
+
+[node name="Paper" type="Sprite2D" parent="Artwork"]
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("lantern")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_shimmer")
+}

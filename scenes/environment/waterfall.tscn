@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://1v86dt48aej8"]
+
+[ext_resource type="Texture2D" uid="uid://cwjfd2bui2l4l" path="res://assets/art/environment/sakura_sunset.png" id="plate"]
+[ext_resource type="Shader" path="res://assets/shaders/waterfall.gdshader" id="water"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_waterfall"]
+resource_local_to_scene = true
+shader = ExtResource("water")
+shader_parameter/phase = 0.0
+shader_parameter/travel_pixels = 20.0
+shader_parameter/flow_mix = 0.52
+shader_parameter/pixel_step = 2.0
+shader_parameter/foam_blue_range = Vector2(0.34, 0.7)
+
+[sub_resource type="Animation" id="Animation_flow"]
+resource_name = "flow"
+length = 1.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cascade:material:shader_parameter/phase")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flow"]
+_data = {
+"flow": SubResource("Animation_flow")
+}
+
+[node name="Waterfall" type="Node2D"]
+
+[node name="Cascade" type="Polygon2D" parent="."]
+material = SubResource("ShaderMaterial_waterfall")
+texture = ExtResource("plate")
+polygon = PackedVector2Array(-52, -94, -29, -86, -20, -78, -17, -58, -13, -32, -8, -11, 11, 5, 28, 13, 28, 43, 32, 66, 52, 88, 42, 95, -2, 96, -21, 86, -21, 65, -28, 38, -32, 14, -35, -5, -40, -24, -44, -49, -45, -70, -52, -81)
+uv = PackedVector2Array(138, 322, 161, 330, 170, 338, 173, 358, 177, 384, 182, 405, 201, 421, 218, 429, 218, 459, 222, 482, 242, 504, 232, 511, 188, 512, 169, 502, 169, 481, 162, 454, 158, 430, 155, 411, 150, 392, 146, 367, 145, 346, 138, 335)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_flow")
+}
+autoplay = "flow"

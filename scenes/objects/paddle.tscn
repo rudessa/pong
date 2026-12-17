@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/sprites/paddle.png" id="body"]
+
+[node name="Paddle" type="Sprite2D"]
+scale = Vector2(4, 4)
+texture = ExtResource("body")
+offset = Vector2(0, -8)
+
+[node name="ContactEdge" type="Marker2D" parent="."]
+position = Vector2(0, -16)

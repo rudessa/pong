@@ -1,0 +1,108 @@
+[gd_scene load_steps=5 format=3 uid="uid://cu27eprjlu2q2"]
+
+[ext_resource type="PackedScene" uid="uid://1v86dt48aej8" path="res://scenes/environment/waterfall.tscn" id="fall"]
+[ext_resource type="PackedScene" uid="uid://dyptpoaeufn3o" path="res://scenes/environment/lantern_glow.tscn" id="glow"]
+[ext_resource type="Texture2D" uid="uid://cwjfd2bui2l4l" path="res://assets/art/environment/sakura_sunset.png" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/river/river_lanterns.tscn" id="river"]
+
+[node name="SakuraGarden" type="Node2D"]
+
+[node name="Horizon" type="Sprite2D" parent="."]
+position = Vector2(836, 213)
+texture = ExtResource("plate")
+region_enabled = true
+region_rect = Rect2(0, 0, 1672, 426)
+region_filter_clip_enabled = true
+
+[node name="WesternBank" type="Polygon2D" parent="."]
+position = Vector2(209, 548)
+texture = ExtResource("plate")
+polygon = PackedVector2Array(-209, -124, 418, -124, -209, 246)
+uv = PackedVector2Array(0, 424, 627, 424, 0, 794)
+
+[node name="EasternBank" type="Polygon2D" parent="."]
+position = Vector2(1463, 548)
+texture = ExtResource("plate")
+polygon = PackedVector2Array(-418, -124, 209, -124, 209, 246)
+uv = PackedVector2Array(1045, 424, 1672, 424, 1672, 794)
+
+[node name="Waterfall" parent="." instance=ExtResource("fall")]
+position = Vector2(190, 416)
+
+[node name="DriftingLanterns" parent="." instance=ExtResource("river")]
+position = Vector2(1580, 500)
+
+[node name="LanternLights" type="Node2D" parent="."]
+
+[node name="PavilionWest" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(159, 257)
+scale = Vector2(0.68, 0.68)
+
+[node name="AnimationPlayer" parent="LanternLights/PavilionWest" index="1"]
+speed_scale = 0.87
+
+[node name="PavilionMiddle" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(223, 246)
+scale = Vector2(0.64, 0.64)
+
+[node name="AnimationPlayer" parent="LanternLights/PavilionMiddle" index="1"]
+speed_scale = 1.17
+
+[node name="PavilionEast" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(317, 270)
+scale = Vector2(0.53, 0.53)
+
+[node name="AnimationPlayer" parent="LanternLights/PavilionEast" index="1"]
+speed_scale = 0.94
+
+[node name="PavilionOuter" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(349, 268)
+scale = Vector2(0.58, 0.58)
+
+[node name="AnimationPlayer" parent="LanternLights/PavilionOuter" index="1"]
+speed_scale = 1.31
+
+[node name="CourtWest" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(609, 418)
+scale = Vector2(0.57, 0.57)
+
+[node name="AnimationPlayer" parent="LanternLights/CourtWest" index="1"]
+speed_scale = 1.09
+
+[node name="CourtCenterWest" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(731, 417)
+scale = Vector2(0.62, 0.62)
+
+[node name="AnimationPlayer" parent="LanternLights/CourtCenterWest" index="1"]
+speed_scale = 0.92
+
+[node name="CourtCenterEast" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(920, 418)
+scale = Vector2(0.58, 0.58)
+
+[node name="AnimationPlayer" parent="LanternLights/CourtCenterEast" index="1"]
+speed_scale = 1.22
+
+[node name="CourtEast" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(1062, 418)
+scale = Vector2(0.52, 0.52)
+
+[node name="AnimationPlayer" parent="LanternLights/CourtEast" index="1"]
+speed_scale = 0.83
+
+[node name="StoneLantern" parent="LanternLights" instance=ExtResource("glow")]
+position = Vector2(1377, 351)
+scale = Vector2(1.17, 1.17)
+
+[node name="AnimationPlayer" parent="LanternLights/StoneLantern" index="1"]
+speed_scale = 0.96
+
+[editable path="LanternLights/PavilionWest"]
+[editable path="LanternLights/PavilionMiddle"]
+[editable path="LanternLights/PavilionEast"]
+[editable path="LanternLights/PavilionOuter"]
+[editable path="LanternLights/CourtWest"]
+[editable path="LanternLights/CourtCenterWest"]
+[editable path="LanternLights/CourtCenterEast"]
+[editable path="LanternLights/CourtEast"]
+[editable path="LanternLights/StoneLantern"]

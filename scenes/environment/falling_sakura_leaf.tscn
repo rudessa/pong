@@ -1,0 +1,122 @@
+[gd_scene load_steps=8 format=3 uid="uid://cq1e8ddjfffa8"]
+
+[ext_resource type="Texture2D" uid="uid://dyyuu0sswr24" path="res://assets/art/sprites/sakura_petal_curled.png" id="curl"]
+[ext_resource type="Texture2D" uid="uid://cuetdiyruyttg" path="res://assets/art/sprites/sakura_petal_folded.png" id="folded"]
+[ext_resource type="Script" path="res://scripts/environment/falling_sakura_leaf.gd" id="leaf"]
+[ext_resource type="Texture2D" uid="uid://bcbxsqc62hjii" path="res://assets/art/sprites/sakura_petal.png" id="open"]
+
+[sub_resource type="Animation" id="Animation_flutter"]
+resource_name = "flutter"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.42, 0.85, 1.3, 1.88, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.18, 0.68, 1.12, 0.37, -0.56, -0.18]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/Silhouette:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.93, 1.35, 1.9, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 0.92), Vector2(0.82, 0.42), Vector2(1, 0.78), Vector2(0.9, 1), Vector2(0.67, 0.47), Vector2(1, 0.92)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.48, 1.14, 1.78, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(14, -4), Vector2(4, 5), Vector2(-13, 1), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_settle"]
+resource_name = "settle"
+length = 5.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/Silhouette:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0.66)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.8, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_movement"]
+_data = {
+"flutter": SubResource("Animation_flutter"),
+"settle": SubResource("Animation_settle")
+}
+
+[node name="FallingSakuraLeaf" type="Node2D"]
+script = ExtResource("leaf")
+variants = Array[Texture2D]([ExtResource("open"), ExtResource("curl"), ExtResource("folded")])
+size_range = Vector2(1.05, 2.1)
+
+[node name="Pivot" type="Node2D" parent="."]
+rotation = -0.18
+
+[node name="Silhouette" type="Sprite2D" parent="Pivot"]
+scale = Vector2(1, 0.92)
+texture = ExtResource("open")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_movement")
+}

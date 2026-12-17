@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/game_audio.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/evening.ogg" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/paddle.ogg" id="paddle"]
+[ext_resource type="AudioStream" path="res://assets/audio/wall.ogg" id="wall"]
+
+[node name="Audio" type="Node"]
+script = ExtResource("script")
+default_music = 55
+default_effects = 75
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+volume_db = -12.0
+bus = &"Music"
+
+[node name="Paddle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("paddle")
+max_polyphony = 2
+volume_db = -7.0
+bus = &"Effects"
+
+[node name="Wall" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("wall")
+max_polyphony = 2
+volume_db = -10.0
+bus = &"Effects"

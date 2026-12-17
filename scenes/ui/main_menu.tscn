@@ -1,0 +1,219 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/art/pong_theme.tres" id="theme"]
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+endless_help = "Очки без лимита"
+round_help_format = "Раунд до %d очков"
+volume_format = "%d%%"
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.035, 0.1, 0.25)
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 36.0
+offset_top = 59.0
+offset_right = 438.0
+offset_bottom = 481.0
+
+[node name="Padding" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 18
+
+[node name="Home" type="VBoxContainer" parent="Panel/Padding"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 13
+
+[node name="Title" type="Label" parent="Panel/Padding/Home"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "SAKURA\nPONG"
+theme_override_colors/font_color = Color(1, 0.79, 0.64, 1)
+
+[node name="Keys" type="Label" parent="Panel/Padding/Home"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "A / D  или  ← / →"
+
+
+[node name="Play" type="Button" parent="Panel/Padding/Home"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Играть"
+
+[node name="Settings" type="Button" parent="Panel/Padding/Home"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Звук"
+
+[node name="Quit" type="Button" parent="Panel/Padding/Home"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Выход"
+
+[node name="Setup" type="VBoxContainer" parent="Panel/Padding"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+alignment = 1
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="Panel/Padding/Setup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "НОВЫЙ МАТЧ"
+theme_override_colors/font_color = Color(1, 0.79, 0.64, 1)
+
+[node name="ModeLabel" type="Label" parent="Panel/Padding/Setup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "РЕЖИМ"
+
+
+[node name="Mode" type="OptionButton" parent="Panel/Padding/Setup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "Бесконечный"
+popup/item_0/id = 0
+popup/item_1/text = "До трёх побед"
+popup/item_1/id = 1
+selected = -1
+text = "Выбери режим"
+
+[node name="ModeHelp" type="Label" parent="Panel/Padding/Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.82, 0.65, 0.74, 1)
+
+[node name="DifficultyLabel" type="Label" parent="Panel/Padding/Setup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "СЛОЖНОСТЬ БОТА"
+
+
+[node name="Difficulty" type="OptionButton" parent="Panel/Padding/Setup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Лёгкая"
+popup/item_0/id = 0
+popup/item_1/text = "Средняя"
+popup/item_1/id = 1
+popup/item_2/text = "Сложная"
+popup/item_2/id = 2
+selected = -1
+text = "Выбери сложность"
+
+[node name="Start" type="Button" parent="Panel/Padding/Setup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+disabled = true
+text = "Начать матч"
+
+[node name="SetupBack" type="Button" parent="Panel/Padding/Setup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Назад"
+
+[node name="Sound" type="VBoxContainer" parent="Panel/Padding"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+alignment = 1
+theme_override_constants/separation = 17
+
+[node name="Title" type="Label" parent="Panel/Padding/Sound"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ЗВУК"
+theme_override_colors/font_color = Color(1, 0.79, 0.64, 1)
+
+[node name="MusicLegend" type="HBoxContainer" parent="Panel/Padding/Sound"]
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="Panel/Padding/Sound/MusicLegend"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "МУЗЫКА"
+size_flags_horizontal = 3
+
+[node name="MusicValue" type="Label" parent="Panel/Padding/Sound/MusicLegend"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100%"
+
+
+[node name="Music" type="HSlider" parent="Panel/Padding/Sound"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+
+[node name="EffectsLegend" type="HBoxContainer" parent="Panel/Padding/Sound"]
+layout_mode = 2
+
+[node name="EffectsLabel" type="Label" parent="Panel/Padding/Sound/EffectsLegend"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "ОТСКОКИ"
+size_flags_horizontal = 3
+
+[node name="EffectsValue" type="Label" parent="Panel/Padding/Sound/EffectsLegend"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100%"
+
+
+[node name="Effects" type="HSlider" parent="Panel/Padding/Sound"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+
+[node name="SoundBack" type="Button" parent="Panel/Padding/Sound"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Назад"
+
+[connection signal="pressed" from="Panel/Padding/Home/Play" to="." method="_show_setup"]
+[connection signal="pressed" from="Panel/Padding/Home/Settings" to="." method="_show_audio"]
+[connection signal="pressed" from="Panel/Padding/Home/Quit" to="." method="_quit_game"]
+[connection signal="pressed" from="Panel/Padding/Setup/Start" to="." method="_start"]
+[connection signal="pressed" from="Panel/Padding/Setup/SetupBack" to="." method="open"]
+[connection signal="item_selected" from="Panel/Padding/Setup/Mode" to="." method="_update_setup"]
+[connection signal="item_selected" from="Panel/Padding/Setup/Difficulty" to="." method="_update_setup"]
+[connection signal="pressed" from="Panel/Padding/Sound/SoundBack" to="." method="_close_audio"]
+[connection signal="value_changed" from="Panel/Padding/Sound/Music" to="." method="_music_changed"]
+[connection signal="value_changed" from="Panel/Padding/Sound/Effects" to="." method="_effects_changed"]

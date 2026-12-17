@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/sprites/puck.png" id="body"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/puck_shadow.png" id="shadow"]
+
+[node name="Puck" type="Node2D"]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(3, 12)
+scale = Vector2(4, 2.15)
+texture = ExtResource("shadow")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(2.85, 2.85)
+texture = ExtResource("body")
+
+[node name="FarEdge" type="Marker2D" parent="Body"]
+position = Vector2(0, -6)
+
+[node name="NearEdge" type="Marker2D" parent="Body"]
+position = Vector2(0, 6)

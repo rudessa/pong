@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://cj0n5mpojp7q2"]
+
+[ext_resource type="Texture2D" uid="uid://cwjfd2bui2l4l" path="res://assets/art/environment/sakura_sunset.png" id="plate"]
+[ext_resource type="Script" path="res://scripts/game/court_projection.gd" id="projection"]
+
+[node name="Court" type="Node2D"]
+script = ExtResource("projection")
+
+[node name="BlueSurface" type="Polygon2D" parent="."]
+texture = ExtResource("plate")
+polygon = PackedVector2Array(-212, -258, 212, -258, 836, 111, 836, 261, -836, 261, -836, 111)
+uv = PackedVector2Array(624, 422, 1048, 422, 1672, 791, 1672, 941, 0, 941, 0, 791)
+
+[node name="FarLeft" type="Marker2D" parent="."]
+position = Vector2(-212, -236)
+
+[node name="FarRight" type="Marker2D" parent="."]
+position = Vector2(210, -236)
+
+[node name="NearLeft" type="Marker2D" parent="."]
+position = Vector2(-985, 201)
+
+[node name="NearRight" type="Marker2D" parent="."]
+position = Vector2(985, 201)

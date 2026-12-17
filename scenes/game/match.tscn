@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/match.gd" id="match"]
+[ext_resource type="Script" path="res://scripts/game/pong_bot.gd" id="bot"]
+
+[node name="Match" type="Node"]
+script = ExtResource("match")
+player_speed = 1050.0
+paddle_width = 240.0
+puck_radius = 17.0
+serve_speed = 900.0
+serve_spread = 0.3
+speed_gain = 65.0
+speed_limit = 1600.0
+bounce_angle = 54.0
+serve_delay = 1.15
+points_per_round = 5
+wins_to_finish = 3
+
+[node name="Easy" type="Node" parent="."]
+script = ExtResource("bot")
+movement_speed = 450.0
+reaction_time = 0.34
+aim_error = 185.0
+tracking_depth = 0.29
+prediction = 0.0
+
+[node name="Normal" type="Node" parent="."]
+script = ExtResource("bot")
+movement_speed = 600.0
+reaction_time = 0.23
+aim_error = 135.0
+tracking_depth = 0.36
+prediction = 0.75
+
+[node name="Hard" type="Node" parent="."]
+script = ExtResource("bot")
+movement_speed = 720.0
+reaction_time = 0.15
+aim_error = 100.0
+tracking_depth = 0.42
+prediction = 1.0

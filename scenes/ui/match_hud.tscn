@@ -1,0 +1,141 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/match_hud.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/art/pong_theme.tres" id="theme"]
+[node name="MatchHUD" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+points_format = "ВЫ %02d   :   %02d БОТ"
+rounds_format = "РАУНДЫ %d : %d"
+serve_text = "Подача"
+player_point_text = "Ваше очко"
+bot_point_text = "Очко бота"
+player_round_text = "Раунд за вами"
+bot_round_text = "Раунд за ботом"
+pause_text = "ПАУЗА"
+victory_text = "ПОБЕДА"
+defeat_text = "ПОРАЖЕНИЕ"
+
+[node name="ScoreCard" type="PanelContainer" parent="."]
+offset_left = 287.0
+offset_top = 16.0
+offset_right = 673.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="ScoreStack" type="VBoxContainer" parent="ScoreCard"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 5
+mouse_filter = 2
+
+[node name="Points" type="Label" parent="ScoreCard/ScoreStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "ВЫ 00   :   00 БОТ"
+horizontal_alignment = 1
+
+[node name="Rounds" type="Label" parent="ScoreCard/ScoreStack"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "РАУНДЫ 0 : 0"
+horizontal_alignment = 1
+
+[node name="Pause" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 818.0
+offset_top = 20.0
+offset_right = 940.0
+offset_bottom = 58.0
+focus_mode = 0
+text = "Пауза"
+
+[node name="Banner" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 315.0
+offset_top = 90.0
+offset_right = 645.0
+offset_bottom = 133.0
+text = "Подача"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_shadow_color = Color(0.1, 0.04, 0.14, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+
+[node name="Help" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 463.0
+offset_right = 290.0
+offset_bottom = 494.0
+text = "A / D  или  ← / →"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_shadow_color = Color(0.1, 0.04, 0.14, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+
+[node name="Overlay" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Overlay"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+custom_minimum_size = Vector2(960, 540)
+color = Color(0.05, 0.03, 0.1, 0.62)
+mouse_filter = 2
+
+[node name="Dialog" type="PanelContainer" parent="Overlay"]
+custom_minimum_size = Vector2(320, 176)
+layout_mode = 2
+
+[node name="Actions" type="VBoxContainer" parent="Overlay/Dialog"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="OverlayTitle" type="Label" parent="Overlay/Dialog/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ПАУЗА"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Overlay/Dialog/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Продолжить"
+
+[node name="Replay" type="Button" parent="Overlay/Dialog/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Сыграть снова"
+
+[node name="Menu" type="Button" parent="Overlay/Dialog/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "В главное меню"
+
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Overlay/Dialog/Actions/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Overlay/Dialog/Actions/Replay" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="Overlay/Dialog/Actions/Menu" to="." method="_on_menu_pressed"]
